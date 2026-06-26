@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BM Electrical – Warrington Electrician</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0B1929;
+      --navy2:  #122035;
+      --blue:   #1B4F8A;
+      --blue2:  #2361A8;
+      --yellow: #F5C400;
+      --yellow2:#FFD740;
+      --white:  #F4F7FA;
+      --muted:  #7A9BB8;
+      --border: #1C3050;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      /* FIX: prevent any horizontal overflow causing left-shift */
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.85rem 3rem;
+      background: rgba(11,25,41,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: 1rem;
+      text-decoration: none;
+    }
+
+    .nav-wordmark {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.85rem; font-weight: 800;
+      letter-spacing: 0.06em; color: var(--white);
+      text-transform: uppercase; line-height: 1;
+    }
+    .nav-wordmark span { color: var(--yellow); }
+
+    nav a.cta-nav {
+      background: var(--yellow); color: var(--navy);
+      font-weight: 700; font-size: 0.9rem;
+      padding: 0.6rem 1.5rem; border-radius: 4px;
+      text-decoration: none; transition: background 0.2s;
+      white-space: nowrap;
+    }
+    nav a.cta-nav:hover { background: var(--yellow2); }
+
+    /* ── PAGE WRAPPER — fixes the left-alignment ── */
+    /* Every section fills full width; content centres via .inner */
+    .hero, section, footer {
+      width: 100%;
+    }
+
+    .inner {
+      max-width: 1060px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+      width: 100%;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 6rem; padding-bottom: 4rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 55% at 85% 35%, rgba(27,79,138,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 30% 40% at 75% 60%, rgba(245,196,0,0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Hero uses .inner for centering, then hero-inner limits text width */
+    .hero .inner { display: flex; align-items: center; }
+    .hero-inner { max-width: 760px; position: relative; }
+
+    .hero-eyebrow {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--yellow);
+      margin-bottom: 1.4rem;
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: inline-block; width: 28px; height: 2px;
+      background: var(--yellow); flex-shrink: 0;
+    }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(3.2rem, 9vw, 7.5rem);
+      font-weight: 800; line-height: 0.93;
+      letter-spacing: -0.01em; text-transform: uppercase;
+      margin-bottom: 1.6rem;
+    }
+
+    h1 em {
+      font-style: normal; color: var(--yellow);
+      animation: flicker 1.8s ease-out forwards;
+    }
+
+    @keyframes flicker {
+      0%   { opacity: 0; }
+      10%  { opacity: 1; }
+      12%  { opacity: 0.3; }
+      14%  { opacity: 1; }
+      16%  { opacity: 0.5; }
+      18%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 460px;
+      margin-bottom: 2.5rem; line-height: 1.65;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+    .btn-primary {
+      background: var(--yellow); color: var(--navy);
+      font-weight: 700; font-size: 1rem;
+      padding: 0.85rem 2rem; border-radius: 4px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary:hover { background: var(--yellow2); transform: translateY(-1px); }
+
+    .btn-whatsapp {
+      background: #25D366; color: #fff;
+      font-weight: 700; font-size: 1rem;
+      padding: 0.85rem 2rem; border-radius: 4px;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-whatsapp:hover { background: #1ebe5a; transform: translateY(-1px); }
+
+    .btn-secondary {
+      color: var(--white); font-size: 1rem; font-weight: 500;
+      text-decoration: none; border-bottom: 1px solid var(--muted);
+      padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { color: var(--yellow); border-color: var(--yellow); }
+
+    .hero-badges {
+      margin-top: 4rem; display: flex; gap: 3rem; flex-wrap: wrap;
+      border-top: 1px solid var(--border); padding-top: 2rem;
+    }
+    .badge { display: flex; flex-direction: column; gap: 0.15rem; }
+    .badge-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.6rem; font-weight: 800; color: var(--yellow); line-height: 1;
+    }
+    .badge-label { font-size: 0.74rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 5.5rem 0; }
+
+    .section-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--yellow);
+      margin-bottom: 0.6rem;
+    }
+
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700; text-transform: uppercase;
+      line-height: 1.02; margin-bottom: 1rem;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--navy2); }
+
+    /* 3-column grid, 6 cards = 2 neat rows */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 3rem; border-radius: 8px; overflow: hidden;
+    }
+
+    .service-card {
+      background: var(--navy2); padding: 1.8rem 1.6rem;
+      transition: background 0.2s;
+      position: relative;
+    }
+    .service-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--yellow);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+    .service-card:hover { background: #172b42; }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+
+    .service-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 0.45rem;
+    }
+    .service-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+
+    /* ── WHY ── */
+    #why { background: var(--navy); }
+    #why .inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: center;
+    }
+
+    .why-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1.4rem; }
+    .why-list li { display: flex; gap: 1rem; align-items: flex-start; }
+
+    .why-tick {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(27,79,138,0.3); border: 1px solid var(--blue2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--yellow); font-size: 0.8rem; margin-top: 2px;
+    }
+    .why-list strong { display: block; font-size: 0.95rem; margin-bottom: 0.15rem; }
+    .why-list span { font-size: 0.85rem; color: var(--muted); }
+
+    .why-callout {
+      padding: 0.5rem 0;
+    }
+    .why-callout blockquote {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.65rem; font-weight: 700; line-height: 1.2;
+      margin-bottom: 0.5rem; color: var(--white);
+    }
+    .why-callout cite { font-size: 0.82rem; color: var(--muted); font-style: normal; display: block; margin-bottom: 1.75rem; }
+    .why-cta-buttons { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+
+    /* ── FLOATING CONTACT WIDGET ── */
+    .float-widget {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      /* Sit just outside the right edge of the 1060px content column.
+         Content column = max 1060px + 2rem padding each side (~32px).
+         So right edge from centre = 530px + 32px = 562px.
+         We place the widget 16px beyond that. */
+      left: calc(50% + 562px + 16px);
+      width: 188px;
+    }
+
+    .float-card {
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--yellow);
+      border-radius: 8px;
+      padding: 1.25rem 1.1rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      display: flex; flex-direction: column; gap: 0.65rem;
+    }
+
+    .float-card-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--yellow);
+      margin-bottom: 0.1rem;
+    }
+
+    .float-btn {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 0.9rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 700; font-size: 0.82rem;
+      white-space: nowrap;
+      transition: transform 0.15s, filter 0.15s;
+      cursor: pointer; border: none; width: 100%;
+    }
+    .float-btn:hover { transform: translateX(-2px); filter: brightness(1.1); }
+
+    .float-btn-call  { background: var(--yellow); color: var(--navy); }
+    .float-btn-wa    { background: #25D366; color: #fff; }
+    .float-btn-msg   { background: var(--blue); color: #fff; }
+
+    /* Hide when viewport isn't wide enough to show without overlapping content */
+    @media (max-width: 1450px) {
+      .float-widget { display: none; }
+    }
+
+    /* ── MOBILE BOTTOM BAR ── */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      gap: 0.75rem;
+    }
+
+    .mobile-bar a, .mobile-bar button {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.85rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none;
+      border: none; cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .mobile-bar-call  { background: var(--yellow); color: var(--navy); }
+    .mobile-bar-wa    { background: #25D366; color: #fff; }
+
+    @media (max-width: 1450px) {
+      .mobile-bar { display: flex; }
+      /* Push footer up so it's not hidden behind the bar */
+      footer { padding-bottom: 5.5rem; }
+    }
+
+    /* On wider screens where float widget shows, hide the bar again */
+    @media (min-width: 1451px) {
+      .mobile-bar { display: none; }
+    }
+
+    /* ── AREAS ── */
+    #areas { background: var(--navy2); }
+    .areas-grid { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .area-tag {
+      background: var(--navy); border: 1px solid var(--border);
+      border-radius: 4px; padding: 0.4rem 1rem;
+      font-size: 0.85rem; color: var(--muted);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .area-tag:hover { color: var(--yellow); border-color: var(--blue2); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--navy); }
+    #contact .inner { text-align: left; max-width: 680px; }
+
+    .contact-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 800; color: var(--yellow);
+      text-decoration: none; letter-spacing: 0.02em;
+      display: inline-block; margin: 1.5rem 0 0.5rem;
+      transition: color 0.2s;
+    }
+    .contact-number:hover { color: var(--yellow2); }
+
+    .contact-location {
+      font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem;
+    }
+
+    .contact-buttons {
+      display: flex; gap: 1rem; justify-content: flex-start; flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    /* ── CONTACT FORM ── */
+    .contact-form {
+      background: var(--navy2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 2rem; text-align: left;
+      margin-top: 1rem;
+    }
+    .contact-form h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem; font-weight: 700; text-transform: uppercase;
+      margin-bottom: 1.25rem; color: var(--white);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--navy); border: 1px solid var(--border);
+      border-radius: 4px; padding: 0.75rem 1rem;
+      color: var(--white); font-family: 'Inter', sans-serif; font-size: 0.95rem;
+      transition: border-color 0.2s; outline: none; width: 100%;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--yellow); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select option { background: var(--navy2); }
+    .form-note { font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      font-size: 0.8rem; color: var(--muted);
+    }
+    footer .inner {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    footer strong { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 800px) {
+      nav { padding: 0.75rem 1.25rem; }
+      .nav-wordmark { font-size: 1.4rem; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      #why .inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-badges { gap: 2rem; }
+      footer .inner { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      h1 em { animation: none; }
+      .btn-primary:hover, .btn-whatsapp:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-brand" aria-label="BM Electrical home">
+      <svg width="72" height="72" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="21" cy="21" r="19.5" fill="#0E2340" stroke="#F5C400" stroke-width="2"/>
+        <circle cx="21" cy="21" r="16" fill="#1B4F8A"/>
+        <path d="M10 14 A13 13 0 0 1 32 14" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <text x="5.5" y="27" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="15" fill="#F4F7FA">B</text>
+        <text x="22" y="27" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="15" fill="#F4F7FA">M</text>
+        <polygon points="22.5,7 17.5,22 21.5,22 19.5,35 24.5,20 20.5,20" fill="rgba(245,196,0,0.2)" transform="scale(1.12) translate(-2.3,-2.3)"/>
+        <polygon points="22.5,7 17.5,22 21.5,22 19.5,35 24.5,20 20.5,20" fill="#F5C400"/>
+      </svg>
+      <div class="nav-wordmark">BM <span>Electrical</span></div>
+    </a>
+    <a href="#contact" class="cta-nav">Call Ben</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="inner">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">Warrington &amp; surrounding areas</p>
+        <h1>Your local electrician.<br><em>Switched on.</em><br>Sorted.</h1>
+        <p class="hero-sub">Level 3 NVQ qualified electrician with 9 years of experience. Domestic and commercial work done properly — first time, every time.</p>
+        <div class="hero-actions">
+          <a href="tel:07794287316" class="btn-primary">📞 Call 07794 287316</a>
+          <a href="https://wa.me/447794287316" class="btn-whatsapp" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a href="#services" class="btn-secondary">See what we do</a>
+        </div>
+        <div class="hero-badges">
+          <div class="badge">
+            <span class="badge-num">9+</span>
+            <span class="badge-label">Years experience</span>
+          </div>
+          <div class="badge">
+            <span class="badge-num">L3</span>
+            <span class="badge-label">NVQ qualified</span>
+          </div>
+          <div class="badge">
+            <span class="badge-num">Local</span>
+            <span class="badge-label">Warrington based</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="inner">
+      <p class="section-label">What we do</p>
+      <h2>Domestic &amp; commercial<br>electrical services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-icon">💡</span>
+          <h3>Lighting</h3>
+          <p>Downlights, garden lighting, smart lighting — installation and replacement.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🔌</span>
+          <h3>Sockets &amp; wiring</h3>
+          <p>New sockets, USB outlets, and additional circuits fitted to your needs.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🏠</span>
+          <h3>Full rewires</h3>
+          <p>Complete domestic rewiring carried out neatly and to the latest standards.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">⚡</span>
+          <h3>EV chargers</h3>
+          <p>Home and workplace EV charge point installation, fully certified.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🏢</span>
+          <h3>Commercial installs</h3>
+          <p>Offices, retail, and light industrial — commercial electrical work handled professionally.</p>
+        </div>
+        <div class="service-card" style="border-left: 3px solid var(--yellow);">
+          <span class="service-icon">🔍</span>
+          <h3>Fault finding</h3>
+          <p>Tripping circuits, dead sockets, flickering lights — diagnosed and fixed fast.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="inner">
+      <div>
+        <p class="section-label">Why choose Ben</p>
+        <h2>Friendly,<br>qualified &amp;<br>reliable</h2>
+        <ul class="why-list">
+          <li>
+            <span class="why-tick">✓</span>
+            <div>
+              <strong>Level 3 NVQ qualified</strong>
+              <span>Fully certified to carry out all domestic and commercial electrical work safely and to standard.</span>
+            </div>
+          </li>
+          <li>
+            <span class="why-tick">✓</span>
+            <div>
+              <strong>9 years of experience</strong>
+              <span>Hundreds of jobs completed across Warrington and the surrounding area.</span>
+            </div>
+          </li>
+          <li>
+            <span class="why-tick">✓</span>
+            <div>
+              <strong>Friendly &amp; approachable</strong>
+              <span>No jargon, no mess — just honest, straightforward service from a local tradesman.</span>
+            </div>
+          </li>
+          <li>
+            <span class="why-tick">✓</span>
+            <div>
+              <strong>Local to Warrington</strong>
+              <span>Great Sankey, Warrington — a trusted local business built on word of mouth.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="why-callout">
+        <p class="section-label" style="margin-bottom:1rem;">Get in touch today</p>
+        <blockquote>"Qualified, friendly &amp; reliable — your local electrician in Warrington."</blockquote>
+        <cite>— Ben, BM Electrical</cite>
+        <a href="#contact" class="btn-secondary" style="display:inline-block; margin-top:1.5rem;">Send a message →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section id="areas">
+    <div class="inner">
+      <p class="section-label">Coverage</p>
+      <h2>Warrington &amp; surrounding areas</h2>
+      <p style="color:var(--muted); max-width:520px; margin-top:0.5rem; font-size:0.95rem;">
+        Based in Great Sankey, Warrington. Ben covers the wider area including nearby towns and villages — if you're not sure, just give us a call.
+      </p>
+      <div class="areas-grid">
+        <span class="area-tag">Warrington</span>
+        <span class="area-tag">Great Sankey</span>
+        <span class="area-tag">Runcorn</span>
+        <span class="area-tag">Widnes</span>
+        <span class="area-tag">Northwich</span>
+        <span class="area-tag">Knutsford</span>
+        <span class="area-tag">Wigan</span>
+        <span class="area-tag">St Helens</span>
+        <span class="area-tag">Leigh</span>
+        <span class="area-tag">Frodsham</span>
+        <span class="area-tag">Lymm</span>
+        <span class="area-tag">&amp; more…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="inner">
+      <p class="section-label">Get in touch</p>
+      <h2>Ready to book?<br>Call, WhatsApp or message Ben.</h2>
+      <a href="tel:07794287316" class="contact-number">07794 287316</a>
+      <p class="contact-location">Great Sankey, Warrington</p>
+
+      <div class="contact-form">
+        <h3>Send a message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="John Smith" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="07700 000000" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="service">Type of work</label>
+          <select id="service" name="service">
+            <option value="">Select a service…</option>
+            <option>Lighting</option>
+            <option>Sockets &amp; wiring</option>
+            <option>Full rewire</option>
+            <option>Fault finding</option>
+            <option>EV charger</option>
+            <option>Commercial install</option>
+            <option>Other / not sure</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Tell us a bit more</label>
+          <textarea id="message" name="message" placeholder="Briefly describe the job and where you're based…"></textarea>
+        </div>
+        <button type="button" class="btn-primary" onclick="handleFormSubmit()">Send message →</button>
+        <p class="form-note">Your details are only used to respond to your enquiry and are never shared.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="inner">
+      <span>© 2025 <strong>BM Electrical</strong>. Great Sankey, Warrington.</span>
+      <a href="tel:07794287316" style="color:var(--yellow); text-decoration:none; font-weight:600;">07794 287316</a>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM BAR -->
+  <div class="mobile-bar" aria-label="Quick contact">
+    <a href="tel:07794287316" class="mobile-bar-call">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+      Call Ben
+    </a>
+    <a href="https://wa.me/447794287316" class="mobile-bar-wa" target="_blank" rel="noopener">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+
+  <!-- FLOATING CONTACT WIDGET -->
+  <div class="float-widget" aria-label="Quick contact">
+    <div class="float-card">
+      <p class="float-card-label">Get in touch today</p>
+      <a href="tel:07794287316" class="float-btn float-btn-call">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.47 11.47 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+        07794 287316
+      </a>
+      <a href="https://wa.me/447794287316" class="float-btn float-btn-wa" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" class="float-btn float-btn-msg">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2z"/></svg>
+        Contact us
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function handleFormSubmit() {
+      const name    = document.getElementById('name').value.trim();
+      const phone   = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !phone) {
+        alert('Please enter your name and phone number so Ben can get back to you.');
+        return;
+      }
+
+      // Build a WhatsApp message as fallback (no server needed yet)
+      const text = encodeURIComponent(
+        `Hi Ben, I found your website and would like to enquire about some electrical work.\n\n` +
+        `Name: ${name}\nPhone: ${phone}\nService: ${service || 'Not specified'}\n\nDetails: ${message || 'No further details provided.'}`
+      );
+      window.open(`https://wa.me/447794287316?text=${text}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
